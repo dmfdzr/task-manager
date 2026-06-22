@@ -1,4 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
+import { AnimatePresence, motion } from "framer-motion";
+import { Loader2 } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { z } from "zod";
@@ -56,6 +58,22 @@ export default function LoginPage() {
           Create an account
         </Link>
       </p>
+
+      {/* Loading overlay */}
+      <AnimatePresence>
+        {isSubmitting && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.15 }}
+            className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 bg-[rgba(0,0,0,0.4)] backdrop-blur-sm"
+          >
+            <Loader2 className="h-8 w-8 animate-spin text-primary" />
+            <p className="text-sm font-medium text-text-secondary">Logging in...</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </AuthShell>
   );
 }

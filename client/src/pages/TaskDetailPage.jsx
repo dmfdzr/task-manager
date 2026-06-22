@@ -95,7 +95,7 @@ export default function TaskDetailPage() {
             <div className="h-4 w-4/5 animate-pulse rounded bg-skeleton-light" />
           </div>
         ) : taskQuery.isError ? (
-          <div className="mt-5 rounded-xl border border-danger/20 bg-danger-light p-6 text-danger-text">
+          <div className="mt-5 rounded-xl border border-danger-20 bg-danger-light p-6 text-danger-text">
             Task could not be loaded. It may have been deleted or you may not have access.
           </div>
         ) : (

@@ -8,6 +8,7 @@ import AppLayout from "../components/AppLayout.jsx";
 import Button from "../components/ui/Button.jsx";
 import ConfirmDialog from "../components/ui/ConfirmDialog.jsx";
 import Input from "../components/ui/Input.jsx";
+import Modal from "../components/ui/Modal.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useToast } from "../context/ToastContext.jsx";
 import { getApiError } from "../services/api.js";
@@ -34,6 +35,7 @@ export default function SettingsPage() {
   const { notify } = useToast();
   const queryClient = useQueryClient();
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+  const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
 
   const profileForm = useForm({
     resolver: zodResolver(profileSchema),
@@ -104,7 +106,7 @@ export default function SettingsPage() {
               <h2 className="text-[15px] font-medium text-text">Profile</h2>
             </div>
             {user?.role === "admin" && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary-dark">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-10 px-2.5 py-0.5 text-xs font-medium text-primary-dark">
                 <ShieldCheck className="h-3.5 w-3.5" />
                 Admin
               </span>
@@ -175,8 +177,8 @@ export default function SettingsPage() {
         </section>
 
         {/* Danger zone */}
-        <section className="rounded-xl border border-danger/20 bg-danger-light/30 p-5">
-          <div className="flex items-center gap-3 border-b border-danger/10 pb-4">
+        <section className="rounded-xl border border-danger-20 bg-danger-light-30 p-5">
+          <div className="flex items-center gap-3 border-b border-danger-10 pb-4">
             <LogOut className="h-4 w-4 text-danger" />
             <h2 className="text-[15px] font-medium text-text">Danger Zone</h2>
           </div>
@@ -187,12 +189,12 @@ export default function SettingsPage() {
                 <p className="text-sm font-medium text-text">Sign out of Plannr</p>
                 <p className="mt-0.5 text-xs text-text-secondary">You will be redirected to the login page.</p>
               </div>
-              <Button type="button" variant="outline" icon={LogOut} onClick={logout}>
+              <Button type="button" variant="outline" icon={LogOut} onClick={() => setShowLogoutConfirm(true)}>
                 Logout
               </Button>
             </div>
             
-            <div className="h-px w-full bg-danger/10" />
+            <div className="h-px w-full bg-danger-10" />
             
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
@@ -215,6 +217,22 @@ export default function SettingsPage() {
         title="Delete Account"
         description="Are you absolutely sure you want to delete your account? This action cannot be undone and all your tasks will be permanently removed."
       />
+
+      <Modal isOpen={showLogoutConfirm} onClose={() => setShowLogoutConfirm(false)} title="Logout">
+        <div className="flex flex-col gap-5">
+          <p className="text-sm leading-6 text-text-secondary">
+            Are you sure you want to logout? You will need to sign in again to access your tasks.
+          </p>
+          <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+            <Button type="button" variant="ghost" onClick={() => setShowLogoutConfirm(false)}>
+              Cancel
+            </Button>
+            <Button type="button" variant="danger" onClick={logout}>
+              Logout
+            </Button>
+          </div>
+        </div>
+      </Modal>
     </AppLayout>
   );
 }

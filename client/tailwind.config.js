@@ -15,6 +15,9 @@ export default {
           dark: "var(--color-primary-dark)",
           text: "var(--color-primary-dark)",
           900: "var(--color-primary-900)",
+          10: "var(--color-primary-10)",
+          40: "var(--color-primary-40)",
+          50: "var(--color-primary-50)",
         },
         accent: {
           DEFAULT: "#D85A30",
@@ -31,9 +34,13 @@ export default {
           text: "var(--color-warning-text)",
         },
         danger: {
-          DEFAULT: "#E24B4A",
+          DEFAULT: "var(--color-danger)",
+          hover: "var(--color-danger-hover)",
           light: "var(--color-danger-light)",
           text: "var(--color-danger-text)",
+          10: "var(--color-danger-10)",
+          20: "var(--color-danger-20)",
+          "light-30": "var(--color-danger-light-30)",
         },
         info: {
           DEFAULT: "#185FA5",
@@ -58,7 +65,6 @@ export default {
         "2xl": "20px",
       },
       boxShadow: {
-        soft: "0 14px 40px rgba(31, 32, 41, 0.08)",
         card: "var(--shadow-card)",
         "card-hover": "var(--shadow-card-hover)",
         dialog: "var(--shadow-dialog)",

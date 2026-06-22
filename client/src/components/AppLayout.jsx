@@ -16,6 +16,8 @@ import { useCallback, useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useTheme } from "../context/ThemeContext.jsx";
+import Button from "./ui/Button.jsx";
+import Modal from "./ui/Modal.jsx";
 
 const mainNav = [
   { to: "/", label: "Dashboard", icon: LayoutDashboard, end: true },
@@ -46,6 +48,7 @@ export default function AppLayout({ children }) {
   const { logout, user } = useAuth();
   const { isDark, toggleTheme } = useTheme();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(
     () => localStorage.getItem(COLLAPSED_KEY) === "true"
   );
@@ -95,7 +98,7 @@ export default function AppLayout({ children }) {
       {/* Sidebar */}
       <aside
         className={[
-          "fixed top-0 left-0 z-30 flex h-full flex-col border-r border-border bg-surface transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]",
+          "fixed top-0 left-0 z-30 flex h-dvh flex-col border-r border-border bg-surface transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]",
           sidebarWidth,
           // Desktop: always visible, translate based on state
           "lg:translate-x-0",
@@ -236,7 +239,7 @@ export default function AppLayout({ children }) {
           </div>
           <button
             type="button"
-            onClick={logout}
+            onClick={() => setShowLogoutConfirm(true)}
             className={[
               "mt-3 flex min-h-10 w-full items-center gap-2 rounded-lg px-2 text-sm text-neutral transition hover:bg-hover hover:text-text",
               isExpanded ? "" : "justify-center",
@@ -265,7 +268,7 @@ export default function AppLayout({ children }) {
       >
         {/* Mobile topbar */}
         {!isDesktop && (
-          <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-b border-border bg-surface/95 px-4 backdrop-blur">
+          <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-b border-border bg-surface px-4">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
@@ -286,6 +289,23 @@ export default function AppLayout({ children }) {
 
         <main className="flex-1">{children}</main>
       </div>
+
+      {/* Logout confirmation modal */}
+      <Modal isOpen={showLogoutConfirm} onClose={() => setShowLogoutConfirm(false)} title="Logout">
+        <div className="flex flex-col gap-5">
+          <p className="text-sm leading-6 text-text-secondary">
+            Are you sure you want to logout? You will need to sign in again to access your tasks.
+          </p>
+          <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+            <Button type="button" variant="ghost" onClick={() => setShowLogoutConfirm(false)}>
+              Cancel
+            </Button>
+            <Button type="button" variant="danger" onClick={logout}>
+              Logout
+            </Button>
+          </div>
+        </div>
+      </Modal>
     </div>
   );
 }

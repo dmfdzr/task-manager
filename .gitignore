@@ -50,5 +50,14 @@ Thumbs.db
 
 # Local planning and agent files
 PRD.md
+DESIGN.md
+docs/superpowers/
 .agents/
 skills-lock.json
+
+# Screenshots and temp images
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp

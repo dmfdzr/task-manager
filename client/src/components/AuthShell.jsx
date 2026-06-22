@@ -20,7 +20,7 @@ export default function AuthShell({ children, title, subtitle }) {
         <p className="text-sm text-white/70">Built for students, freelancers, and professionals.</p>
       </section>
       <section className="mx-auto flex w-full max-w-md items-center lg:mx-0 lg:max-w-none lg:bg-surface lg:px-12">
-        <div className="w-full rounded-2xl border border-border bg-surface p-6 shadow-lg lg:border-0 lg:p-0 lg:shadow-none">
+        <div className="w-full rounded-2xl border border-border bg-surface p-6 shadow-card lg:border-0 lg:p-0 lg:shadow-none">
           <div className="mb-7">
             <div className="mb-4 flex items-center gap-2 lg:hidden">
               <span className="grid h-10 w-10 place-items-center rounded-xl bg-primary text-white">

@@ -154,7 +154,7 @@ export default function DashboardPage() {
               <TaskSkeleton />
             </>
           ) : tasksQuery.isError ? (
-            <div className="rounded-xl border border-danger/20 bg-danger-light p-5 text-sm text-danger-text">
+            <div className="rounded-xl border border-danger-20 bg-danger-light p-5 text-sm text-danger-text">
               Failed to load tasks. Refresh the page or check your API connection.
             </div>
           ) : tasks.length ? (
@@ -173,7 +173,7 @@ export default function DashboardPage() {
               ))}
             </AnimatePresence>
           ) : (
-            <div className="rounded-xl border border-dashed border-primary/40 bg-surface p-8 text-center">
+            <div className="rounded-xl border border-dashed border-primary-40 bg-surface p-8 text-center">
               <p className="text-lg font-medium text-text">No tasks found</p>
               <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-text-secondary">
                 Create your first task or adjust the filters to see more work items.

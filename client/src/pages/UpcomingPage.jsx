@@ -142,7 +142,7 @@ export default function UpcomingPage() {
               <TaskSkeleton />
             </>
           ) : tasksQuery.isError ? (
-            <div className="rounded-xl border border-danger/20 bg-danger-light p-5 text-sm text-danger-text">
+            <div className="rounded-xl border border-danger-20 bg-danger-light p-5 text-sm text-danger-text">
               Failed to load tasks. Refresh the page or check your API connection.
             </div>
           ) : tasks.length ? (
@@ -161,8 +161,8 @@ export default function UpcomingPage() {
               ))}
             </AnimatePresence>
           ) : (
-            <div className="rounded-xl border border-dashed border-primary/40 bg-surface p-8 text-center">
-              <CalendarDays className="mx-auto h-10 w-10 text-primary/50" />
+            <div className="rounded-xl border border-dashed border-primary-40 bg-surface p-8 text-center">
+              <CalendarDays className="mx-auto h-10 w-10 text-primary-50" />
               <p className="mt-3 text-lg font-medium text-text">No upcoming tasks</p>
               <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-text-secondary">
                 Create a task with a deadline to see it here. Stay on top of your schedule.
