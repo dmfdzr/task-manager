@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { AnimatePresence } from "framer-motion";
 import { Plus } from "lucide-react";
 import { useMemo, useState } from "react";
 import AppLayout from "../components/AppLayout.jsx";
@@ -118,8 +119,7 @@ export default function DashboardPage() {
   }
 
   function handleDelete(task) {
-    const confirmed = window.confirm(`Delete "${task.title}" permanently?`);
-    if (confirmed) deleteMutation.mutate(task._id);
+    deleteMutation.mutate(task._id);
   }
 
   return (
@@ -140,7 +140,7 @@ export default function DashboardPage() {
 
         <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {STATS.map((stat) => (
-            <MetricCard key={stat.key} icon={stat.icon} label={stat.label} value={statsQuery.data?.[stat.key]} />
+            <MetricCard key={stat.key} icon={stat.icon} label={stat.label} value={statsQuery.data?.[stat.key]} tone={stat.tone} />
           ))}
         </section>
 
@@ -158,18 +158,20 @@ export default function DashboardPage() {
               Failed to load tasks. Refresh the page or check your API connection.
             </div>
           ) : tasks.length ? (
-            tasks.map((task) => (
-              <TaskCard
-                key={task._id}
-                task={task}
-                onDelete={handleDelete}
-                onEdit={(nextTask) => {
-                  setEditingTask(nextTask);
-                  setIsTaskModalOpen(true);
-                }}
-                onStatusChange={(id, status) => statusMutation.mutate({ id, status })}
-              />
-            ))
+            <AnimatePresence mode="popLayout">
+              {tasks.map((task) => (
+                <TaskCard
+                  key={task._id}
+                  task={task}
+                  onDelete={handleDelete}
+                  onEdit={(nextTask) => {
+                    setEditingTask(nextTask);
+                    setIsTaskModalOpen(true);
+                  }}
+                  onStatusChange={(id, status) => statusMutation.mutate({ id, status })}
+                />
+              ))}
+            </AnimatePresence>
           ) : (
             <div className="rounded-xl border border-dashed border-primary/40 bg-white p-8 text-center">
               <p className="text-lg font-medium text-slate-950">No tasks found</p>

@@ -18,6 +18,7 @@ client/.env.*
 server/.env
 server/.env.*
 !server/.env.example
+atlas-credentials.env
 
 # Logs
 logs/

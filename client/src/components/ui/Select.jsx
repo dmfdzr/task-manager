@@ -1,4 +1,6 @@
-export default function Select({ children, error, label, id, className = "", ...props }) {
+import { forwardRef } from "react";
+
+const Select = forwardRef(function Select({ children, error, label, id, className = "", ...props }, ref) {
   return (
     <div className="space-y-1.5">
       {label ? (
@@ -7,6 +9,7 @@ export default function Select({ children, error, label, id, className = "", ...
         </label>
       ) : null}
       <select
+        ref={ref}
         id={id}
         className={`min-h-11 w-full rounded-md border border-black/10 bg-white px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-light ${className}`}
         aria-invalid={Boolean(error)}
@@ -22,4 +25,7 @@ export default function Select({ children, error, label, id, className = "", ...
       ) : null}
     </div>
   );
-}
+});
+
+export default Select;
+

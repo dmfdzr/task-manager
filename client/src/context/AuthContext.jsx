@@ -74,6 +74,7 @@ export function AuthProvider({ children }) {
       register,
       token,
       user,
+      setUser,
     }),
     [isBootstrapping, login, logout, register, token, user]
   );

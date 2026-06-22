@@ -1,3 +1,4 @@
+import Task from "../models/Task.js";
 import User from "../models/User.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { signToken } from "../utils/token.js";
@@ -8,6 +9,7 @@ function serializeUser(user) {
     name: user.name,
     email: user.email,
     avatar: user.avatar,
+    role: user.role || "user",
   };
 }
 
@@ -40,4 +42,52 @@ export const login = asyncHandler(async (req, res) => {
 
 export const me = asyncHandler(async (req, res) => {
   res.json({ user: serializeUser(req.user) });
+});
+
+export const updateProfile = asyncHandler(async (req, res) => {
+  const user = await User.findById(req.user._id);
+
+  if (user) {
+    user.name = req.body.name || user.name;
+    user.email = req.body.email || user.email;
+
+    const updatedUser = await user.save();
+    res.json({ user: serializeUser(updatedUser) });
+  } else {
+    res.status(404);
+    throw new Error("User not found");
+  }
+});
+
+export const updatePassword = asyncHandler(async (req, res) => {
+  const user = await User.findById(req.user._id).select("+password");
+
+  if (user) {
+    if (!(await user.comparePassword(req.body.currentPassword))) {
+      res.status(401);
+      throw new Error("Current password is incorrect");
+    }
+
+    user.password = req.body.newPassword;
+    await user.save();
+
+    res.json({ message: "Password updated successfully" });
+  } else {
+    res.status(404);
+    throw new Error("User not found");
+  }
+});
+
+export const deleteAccount = asyncHandler(async (req, res) => {
+  const user = await User.findById(req.user._id);
+
+  if (user) {
+    await Task.deleteMany({ user: user._id });
+    
+    await user.deleteOne();
+    res.json({ message: "User account deleted successfully" });
+  } else {
+    res.status(404);
+    throw new Error("User not found");
+  }
 });

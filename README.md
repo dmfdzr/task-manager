@@ -1,94 +1,141 @@
-# Plannr
+# Plannr 📋 
+> Plan better. Do more.
 
-Plannr is a full MERN task manager built from `PRD.md`.
+Plannr is a modern, responsive, and fully functional Task Management application built to help individuals organize their daily tasks efficiently. Developed as a showcase for full-stack web development, Plannr utilizes the robust **MERN Stack** (MongoDB, Express, React, Node.js) combined with **Vite** and **Tailwind CSS**.
 
-Tagline: **Plan better. Do more.**
+---
 
-## Apps
+## 🚀 Features
 
-- `client/` - React, Vite, Tailwind CSS
-- `server/` - Node.js, Express, MongoDB, JWT
+### Authentication & Security
+- User registration and login using **JWT (JSON Web Tokens)**.
+- Secure password hashing using **bcryptjs**.
+- Protected routes to ensure data privacy.
+- User Profile management (Update Name, Email, Password, and Delete Account).
+- Role-based badges (e.g., Admin support).
 
-## Features
+### Task Management (CRUD)
+- Create tasks with detailed attributes: Title, Description, Status, Priority, Category, and Deadline.
+- Edit and delete tasks securely.
+- "Quick Update" functionality to change task status (Todo → In Progress → Done) directly from the dashboard.
 
-- Register, login, logout, and protected routes
-- Task CRUD with title, description, status, priority, category, and deadline
-- Quick status updates from task cards
-- Dashboard stats: total, done, overdue, and today
-- Filter by status, priority, category, sort order, and debounced title search
-- Responsive dashboard UI following the Plannr design system
-- Toast notifications, loading states, empty states, and delete confirmation
+### Dashboard & Analytics
+- Visual metric cards summarizing total tasks, completed tasks, overdue tasks, and tasks due today.
+- Real-time search with **debounced** inputs.
+- Robust filtering options (by Status, Priority, and Category) combined with sorting options.
+- Dedicated **Upcoming** page to track tasks nearing their deadlines.
 
-## Local Setup
+### Superior UI / UX
+- Clean, colorful, and modern design system built with **Tailwind CSS**.
+- Responsive layout that adapts seamlessly to desktop, tablet, and mobile screens.
+- Empty states, loading skeletons, and interactive toast notifications.
+- Smooth CSS animations (scale-in and fade-in) for modals and dropdowns.
 
-Install both apps from the root:
+---
 
+## 🛠️ Tech Stack
+
+**Frontend:**
+- [React](https://reactjs.org/) (v18)
+- [Vite](https://vitejs.dev/)
+- [Tailwind CSS](https://tailwindcss.com/)
+- [React Router DOM](https://reactrouter.com/)
+- [TanStack Query](https://tanstack.com/query/latest) (React Query for state management/caching)
+- [React Hook Form](https://react-hook-form.com/) + [Zod](https://zod.dev/) (Validation)
+- [Lucide React](https://lucide.dev/) (Icons)
+
+**Backend:**
+- [Node.js](https://nodejs.org/) & [Express.js](https://expressjs.com/)
+- [MongoDB](https://www.mongodb.com/) & [Mongoose](https://mongoosejs.com/)
+- [JWT](https://jwt.io/) (Auth)
+- Express Validator
+
+---
+
+## 💻 Running Locally
+
+### Prerequisites
+Make sure you have [Node.js](https://nodejs.org/) (v20+) and a MongoDB instance (or Atlas cluster URI) ready.
+
+### 1. Clone the repository
 ```bash
-npm.cmd run install:all
+git clone https://github.com/your-username/plannr.git
+cd plannr
 ```
 
+### 2. Install dependencies
+Install both backend and frontend dependencies using the root script:
 ```bash
-cd server
-npm.cmd install
-copy .env.example .env
-npm.cmd run dev
+npm run install:all
 ```
 
-```bash
-cd client
-npm.cmd install
-copy .env.example .env
-npm.cmd run dev
-```
+### 3. Environment Variables
+You need to set up the `.env` files for both the server and client.
 
-Backend `.env`:
-
+**Server (`server/.env`)**
 ```env
 PORT=5000
-MONGO_URI=mongodb+srv://<user>:<password>@cluster.mongodb.net/plannr
-JWT_SECRET=replace_with_a_long_random_secret
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_super_secret_jwt_key
 JWT_EXPIRE=7d
 CLIENT_URL=http://localhost:5173
 NODE_ENV=development
 ```
 
-Frontend `.env`:
-
+**Client (`client/.env`)**
 ```env
 VITE_API_URL=http://localhost:5000
 ```
 
-## Quality Checks
-
-From the root:
-
+### 4. Start the Application
+Run the backend and frontend dev servers concurrently:
 ```bash
-npm.cmd run lint
-npm.cmd run build
+# Terminal 1 - Start the backend server (runs on port 5000)
+npm run dev:server
+
+# Terminal 2 - Start the Vite frontend (runs on port 5173)
+npm run dev:client
 ```
 
-Or per app:
+Now, open `http://localhost:5173` in your browser.
 
-```bash
-cd server
-npm.cmd run lint
+---
+
+## 📂 Project Structure
+
+```text
+plannr/
+├── client/                 # React Frontend (Vite)
+│   ├── public/             # Static assets & _redirects
+│   ├── src/
+│   │   ├── components/     # UI Elements & Widgets
+│   │   ├── pages/          # React Router Views
+│   │   ├── services/       # Axios API integrations
+│   │   ├── hooks/          # Custom React Hooks
+│   │   ├── context/        # React Context (Auth & Toast)
+│   │   └── constants/      # App configurations
+│   └── tailwind.config.js
+├── server/                 # Express Backend
+│   ├── config/             # DB configuration
+│   ├── controllers/        # Request handlers
+│   ├── middleware/         # Auth and Error validation
+│   ├── models/             # Mongoose Schemas (User & Task)
+│   ├── routes/             # API Endpoints
+│   └── server.js           # Entry point
+├── PRD.md                  # Product Requirements Document
+├── render.yaml             # Render infrastructure as code
+└── package.json            # Root configuration
 ```
 
-```bash
-cd client
-npm.cmd run lint
-npm.cmd run build
-```
+---
 
-## Deployment Notes
+## ⚙️ Deployment
 
-- Deploy with `render.yaml`, or create services manually in Render.
-- Deploy `server/` as a Render Web Service.
-- Deploy `client/` as a Render Static Site.
-- Set backend environment variables in Render.
-- Set `VITE_API_URL` on the frontend to the deployed backend URL.
-- Keep `client/public/_redirects` for React Router fallback routing.
+This project is configured for easy deployment on **Render**. 
+- The backend runs as a Node.js Web Service.
+- The frontend is built and served as a Static Site.
+The `render.yaml` blueprint is included in the root directory.
 
-## Commit Message
+---
 
-`chore: add root scripts and Render deployment blueprint`
+> Designed & Developed as a modern MERN Stack portfolio project.

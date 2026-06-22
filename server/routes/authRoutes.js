@@ -1,6 +1,6 @@
 import express from "express";
 import { body } from "express-validator";
-import { login, me, register } from "../controllers/authController.js";
+import { deleteAccount, login, me, register, updatePassword, updateProfile } from "../controllers/authController.js";
 import { protect } from "../middleware/authMiddleware.js";
 import { validate } from "../middleware/validate.js";
 
@@ -28,5 +28,29 @@ router.post(
 );
 
 router.get("/me", protect, me);
+
+router.put(
+  "/profile",
+  protect,
+  [
+    body("name").optional().trim().notEmpty().withMessage("Name cannot be empty").isLength({ max: 50 }),
+    body("email").optional().isEmail().withMessage("Valid email is required").normalizeEmail(),
+  ],
+  validate,
+  updateProfile
+);
+
+router.put(
+  "/password",
+  protect,
+  [
+    body("currentPassword").notEmpty().withMessage("Current password is required"),
+    body("newPassword").isLength({ min: 8 }).withMessage("New password must be at least 8 characters"),
+  ],
+  validate,
+  updatePassword
+);
+
+router.delete("/profile", protect, deleteAccount);
 
 export default router;
