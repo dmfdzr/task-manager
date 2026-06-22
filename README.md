@@ -122,7 +122,6 @@ plannr/
 │   ├── models/             # Mongoose Schemas (User & Task)
 │   ├── routes/             # API Endpoints
 │   └── server.js           # Entry point
-├── PRD.md                  # Product Requirements Document
 ├── render.yaml             # Render infrastructure as code
 └── package.json            # Root configuration
 ```
