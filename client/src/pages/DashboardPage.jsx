@@ -128,8 +128,8 @@ export default function DashboardPage() {
         <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-sm font-medium text-primary-dark">Plan better. Do more.</p>
-            <h1 className="mt-1 text-2xl font-medium text-slate-950">Dashboard</h1>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
+            <h1 className="mt-1 text-2xl font-medium text-text">Dashboard</h1>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-text-secondary">
               Track tasks by priority, category, and deadline without losing the operational context.
             </p>
           </div>
@@ -173,9 +173,9 @@ export default function DashboardPage() {
               ))}
             </AnimatePresence>
           ) : (
-            <div className="rounded-xl border border-dashed border-primary/40 bg-white p-8 text-center">
-              <p className="text-lg font-medium text-slate-950">No tasks found</p>
-              <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-600">
+            <div className="rounded-xl border border-dashed border-primary/40 bg-surface p-8 text-center">
+              <p className="text-lg font-medium text-text">No tasks found</p>
+              <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-text-secondary">
                 Create your first task or adjust the filters to see more work items.
               </p>
               <Button type="button" className="mt-5" icon={Plus} onClick={openCreateModal}>

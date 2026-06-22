@@ -60,8 +60,15 @@ export function AuthProvider({ children }) {
 
     bootstrap();
 
+    function handleForcedLogout() {
+      if (isMounted) logout();
+    }
+
+    window.addEventListener("auth:logout", handleForcedLogout);
+
     return () => {
       isMounted = false;
+      window.removeEventListener("auth:logout", handleForcedLogout);
     };
   }, [logout, token]);
 

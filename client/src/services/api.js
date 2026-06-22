@@ -24,6 +24,7 @@ api.interceptors.response.use(
   (error) => {
     if (error.response?.status === 401) {
       localStorage.removeItem("plannr_token");
+      window.dispatchEvent(new CustomEvent("auth:logout"));
     }
 
     return Promise.reject(error);

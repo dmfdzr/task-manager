@@ -78,35 +78,35 @@ export default function TaskDetailPage() {
         <button
           type="button"
           onClick={() => navigate(-1)}
-          className="inline-flex min-h-10 items-center gap-2 rounded-md text-sm font-medium text-slate-600 hover:text-primary-dark"
+          className="inline-flex min-h-10 items-center gap-2 rounded-md text-sm font-medium text-text-secondary hover:text-primary-dark"
         >
           <ArrowLeft className="h-4 w-4" />
           Back
         </button>
 
         {taskQuery.isLoading ? (
-          <div className="mt-5 space-y-4 rounded-xl border border-black/10 bg-white p-6 shadow-sm">
-            <div className="h-6 w-1/2 animate-pulse rounded bg-slate-200" />
+          <div className="mt-5 space-y-4 rounded-xl border border-border bg-surface p-6 shadow-card">
+            <div className="h-6 w-1/2 animate-pulse rounded bg-skeleton" />
             <div className="flex gap-2">
-              <div className="h-7 w-20 animate-pulse rounded-md bg-slate-100" />
-              <div className="h-7 w-20 animate-pulse rounded-md bg-slate-100" />
+              <div className="h-7 w-20 animate-pulse rounded-md bg-skeleton-light" />
+              <div className="h-7 w-20 animate-pulse rounded-md bg-skeleton-light" />
             </div>
-            <div className="h-4 w-full animate-pulse rounded bg-slate-100" />
-            <div className="h-4 w-4/5 animate-pulse rounded bg-slate-100" />
+            <div className="h-4 w-full animate-pulse rounded bg-skeleton-light" />
+            <div className="h-4 w-4/5 animate-pulse rounded bg-skeleton-light" />
           </div>
         ) : taskQuery.isError ? (
           <div className="mt-5 rounded-xl border border-danger/20 bg-danger-light p-6 text-danger-text">
             Task could not be loaded. It may have been deleted or you may not have access.
           </div>
         ) : (
-          <article className="mt-5 overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm">
+          <article className="mt-5 overflow-hidden rounded-xl border border-border bg-surface shadow-card">
             {/* Priority rail */}
             <div className={`h-1.5 w-full ${task.priority === "high" ? "bg-danger" : task.priority === "medium" ? "bg-warning" : "bg-success"}`} />
 
             <div className="p-6">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                 <div>
-                  <h1 className="text-2xl font-medium text-slate-950">{task.title}</h1>
+                  <h1 className="text-2xl font-medium text-text">{task.title}</h1>
                   <div className="mt-4 flex flex-wrap gap-2">
                     <Badge type="status" tone={task.status} icon={status?.icon}>
                       {status?.label}
@@ -127,37 +127,37 @@ export default function TaskDetailPage() {
                 </div>
               </div>
 
-              <dl className="mt-6 grid gap-4 border-t border-black/10 pt-6 sm:grid-cols-2">
+              <dl className="mt-6 grid gap-4 border-t border-border pt-6 sm:grid-cols-2">
                 <div>
                   <dt className="text-xs font-medium uppercase tracking-wide text-neutral">Deadline</dt>
-                  <dd className="mt-1 text-sm text-slate-800">
+                  <dd className="mt-1 text-sm text-text">
                     {task.deadline ? format(parseISO(task.deadline), "dd MMM yyyy") : "No deadline"}
                   </dd>
                 </div>
                 <div>
                   <dt className="text-xs font-medium uppercase tracking-wide text-neutral">Created</dt>
-                  <dd className="mt-1 text-sm text-slate-800">{format(parseISO(task.createdAt), "dd MMM yyyy HH:mm")}</dd>
+                  <dd className="mt-1 text-sm text-text">{format(parseISO(task.createdAt), "dd MMM yyyy HH:mm")}</dd>
                 </div>
                 <div>
                   <dt className="text-xs font-medium uppercase tracking-wide text-neutral">Last Updated</dt>
-                  <dd className="mt-1 text-sm text-slate-800">{format(parseISO(task.updatedAt), "dd MMM yyyy HH:mm")}</dd>
+                  <dd className="mt-1 text-sm text-text">{format(parseISO(task.updatedAt), "dd MMM yyyy HH:mm")}</dd>
                 </div>
                 <div>
                   <dt className="text-xs font-medium uppercase tracking-wide text-neutral">Completed</dt>
-                  <dd className="mt-1 text-sm text-slate-800">
+                  <dd className="mt-1 text-sm text-text">
                     {task.completedAt ? format(parseISO(task.completedAt), "dd MMM yyyy HH:mm") : "Not completed"}
                   </dd>
                 </div>
               </dl>
 
-              <div className="mt-6 border-t border-black/10 pt-6">
-                <h2 className="text-[15px] font-medium text-slate-950">Description</h2>
-                <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-slate-600">
+              <div className="mt-6 border-t border-border pt-6">
+                <h2 className="text-[15px] font-medium text-text">Description</h2>
+                <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-text-secondary">
                   {task.description || "No description provided."}
                 </p>
               </div>
 
-              <div className="mt-6 flex flex-wrap gap-2 border-t border-black/10 pt-6">
+              <div className="mt-6 flex flex-wrap gap-2 border-t border-border pt-6">
                 <p className="w-full text-xs font-medium uppercase tracking-wide text-neutral">Quick status change</p>
                 {STATUS_OPTIONS.map((option) => (
                   <Button

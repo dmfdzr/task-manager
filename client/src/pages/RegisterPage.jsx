@@ -50,7 +50,7 @@ export default function RegisterPage() {
           {isSubmitting ? "Creating account..." : "Create account"}
         </Button>
       </form>
-      <p className="mt-5 text-center text-sm text-slate-600">
+      <p className="mt-5 text-center text-sm text-text-secondary">
         Already have an account?{" "}
         <Link className="font-medium text-primary-dark hover:text-primary" to="/login">
           Login

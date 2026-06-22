@@ -47,15 +47,23 @@ export const me = asyncHandler(async (req, res) => {
 export const updateProfile = asyncHandler(async (req, res) => {
   const user = await User.findById(req.user._id);
 
-  if (user) {
-    user.name = req.body.name || user.name;
-    user.email = req.body.email || user.email;
-
-    const updatedUser = await user.save();
-    res.json({ user: serializeUser(updatedUser) });
-  } else {
+  if (!user) {
     res.status(404);
     throw new Error("User not found");
+  }
+
+  user.name = req.body.name || user.name;
+  user.email = req.body.email || user.email;
+
+  try {
+    const updatedUser = await user.save();
+    res.json({ user: serializeUser(updatedUser) });
+  } catch (error) {
+    if (error.code === 11000) {
+      res.status(409);
+      throw new Error("Email is already registered");
+    }
+    throw error;
   }
 });
 

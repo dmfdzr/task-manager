@@ -8,7 +8,7 @@ export default function FilterBar({ filters, onChange }) {
   }
 
   return (
-    <section className="rounded-xl border border-black/10 bg-white p-4 shadow-sm">
+    <section className="rounded-xl border border-border bg-surface p-4 shadow-card">
       <div className="grid gap-3 md:grid-cols-[1fr_repeat(4,minmax(140px,160px))]">
         <label className="relative block">
           <span className="sr-only">Search task</span>
@@ -16,7 +16,7 @@ export default function FilterBar({ filters, onChange }) {
           <input
             value={filters.search}
             onChange={(event) => updateFilter("search", event.target.value)}
-            className="min-h-11 w-full rounded-md border border-black/10 bg-white py-2 pl-9 pr-3 text-sm outline-none transition placeholder:text-neutral focus:border-primary focus:ring-2 focus:ring-primary-light"
+            className="min-h-11 w-full rounded-md border border-border bg-surface py-2 pl-9 pr-3 text-sm outline-none transition placeholder:text-neutral focus:border-primary focus:ring-2 focus:ring-primary-light"
             placeholder="Search by title"
           />
         </label>

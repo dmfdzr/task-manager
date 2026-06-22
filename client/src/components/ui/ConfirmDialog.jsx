@@ -10,7 +10,7 @@ export default function ConfirmDialog({ isOpen, onClose, onConfirm, title, descr
           <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-danger-light">
             <AlertTriangle className="h-5 w-5 text-danger" />
           </span>
-          <p className="mt-1 text-sm leading-6 text-slate-600">{description}</p>
+          <p className="mt-1 text-sm leading-6 text-text-secondary">{description}</p>
         </div>
         <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
           <Button type="button" variant="ghost" onClick={onClose} disabled={isLoading}>

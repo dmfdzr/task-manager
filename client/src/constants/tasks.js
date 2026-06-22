@@ -44,9 +44,9 @@ export const SORT_OPTIONS = [
 
 export const STATS = [
   { key: "total", label: "Total Tasks", icon: CalendarDays, tone: "primary" },
-  { key: "done", label: "Selesai", icon: CircleCheck, tone: "success" },
+  { key: "done", label: "Completed", icon: CircleCheck, tone: "success" },
   { key: "overdue", label: "Overdue", icon: AlertCircle, tone: "danger" },
-  { key: "today", label: "Hari Ini", icon: CalendarDays, tone: "warning" },
+  { key: "today", label: "Due Today", icon: CalendarDays, tone: "warning" },
 ];
 
 export function getOption(options, value) {

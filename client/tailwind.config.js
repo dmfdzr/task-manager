@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: "class",
   content: ["./index.html", "./src/**/*.{js,jsx}"],
   theme: {
     extend: {
@@ -8,35 +9,63 @@ export default {
       },
       colors: {
         primary: {
-          DEFAULT: "#7F77DD",
-          light: "#EEEDFE",
-          dark: "#3C3489",
-          text: "#534AB7",
+          DEFAULT: "var(--color-primary)",
+          hover: "var(--color-primary-hover)",
+          light: "var(--color-primary-light)",
+          dark: "var(--color-primary-dark)",
+          text: "var(--color-primary-dark)",
+          900: "var(--color-primary-900)",
         },
-        accent: "#D85A30",
+        accent: {
+          DEFAULT: "#D85A30",
+          light: "#FAEEDA",
+        },
         success: {
           DEFAULT: "#1D9E75",
-          light: "#E1F5EE",
-          text: "#0F6E56",
+          light: "var(--color-success-light)",
+          text: "var(--color-success-text)",
         },
         warning: {
           DEFAULT: "#BA7517",
-          light: "#FAEEDA",
-          text: "#854F0B",
+          light: "var(--color-warning-light)",
+          text: "var(--color-warning-text)",
         },
         danger: {
           DEFAULT: "#E24B4A",
-          light: "#FCEBEB",
-          text: "#A32D2D",
+          light: "var(--color-danger-light)",
+          text: "var(--color-danger-text)",
         },
         info: {
           DEFAULT: "#185FA5",
-          light: "#E6F1FB",
+          light: "var(--color-info-light)",
         },
-        neutral: "#888780",
+        neutral: "var(--color-neutral)",
+        border: "var(--color-border)",
+        bg: "var(--color-bg)",
+        surface: "var(--color-surface)",
+        text: {
+          DEFAULT: "var(--color-text)",
+          secondary: "var(--color-text-secondary)",
+          disabled: "var(--color-text-disabled)",
+        },
+        hover: "var(--color-hover)",
+        active: "var(--color-active)",
+        skeleton: "var(--color-skeleton)",
+        "skeleton-light": "var(--color-skeleton-light)",
+      },
+      borderRadius: {
+        xl: "16px",
+        "2xl": "20px",
       },
       boxShadow: {
         soft: "0 14px 40px rgba(31, 32, 41, 0.08)",
+        card: "var(--shadow-card)",
+        "card-hover": "var(--shadow-card-hover)",
+        dialog: "var(--shadow-dialog)",
+      },
+      transitionTimingFunction: {
+        spring: "cubic-bezier(0.34, 1.56, 0.64, 1)",
+        smooth: "cubic-bezier(0.4, 0, 0.2, 1)",
       },
       keyframes: {
         fadeIn: {

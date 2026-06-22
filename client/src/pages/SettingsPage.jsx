@@ -51,6 +51,7 @@ export default function SettingsPage() {
     mutationFn: updateProfile,
     onSuccess: (updatedUser) => {
       setUser(updatedUser);
+      profileForm.reset({ name: updatedUser.name, email: updatedUser.email });
       notify({ message: "Profile updated successfully" });
     },
     onError: (error) => notify({ type: "error", message: getApiError(error) }),
@@ -91,16 +92,16 @@ export default function SettingsPage() {
     <AppLayout>
       <div className="mx-auto flex w-full max-w-2xl flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8">
         <header>
-          <h1 className="text-2xl font-medium text-slate-950">Settings</h1>
-          <p className="mt-2 text-sm leading-6 text-slate-600">Manage your account preferences and security.</p>
+          <h1 className="text-2xl font-medium text-text">Settings</h1>
+          <p className="mt-2 text-sm leading-6 text-text-secondary">Manage your account preferences and security.</p>
         </header>
 
         {/* Profile Form */}
-        <section className="rounded-xl border border-black/10 bg-white p-5 shadow-sm">
-          <div className="flex items-center justify-between border-b border-black/10 pb-4">
+        <section className="rounded-xl border border-border bg-surface p-5 shadow-card">
+          <div className="flex items-center justify-between border-b border-border pb-4">
             <div className="flex items-center gap-3">
               <User className="h-4 w-4 text-primary" />
-              <h2 className="text-[15px] font-medium text-slate-950">Profile</h2>
+              <h2 className="text-[15px] font-medium text-text">Profile</h2>
             </div>
             {user?.role === "admin" && (
               <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary-dark">
@@ -135,10 +136,10 @@ export default function SettingsPage() {
         </section>
 
         {/* Change password */}
-        <section className="rounded-xl border border-black/10 bg-white p-5 shadow-sm">
-          <div className="flex items-center gap-3 border-b border-black/10 pb-4">
+        <section className="rounded-xl border border-border bg-surface p-5 shadow-card">
+          <div className="flex items-center gap-3 border-b border-border pb-4">
             <KeyRound className="h-4 w-4 text-primary" />
-            <h2 className="text-[15px] font-medium text-slate-950">Change Password</h2>
+            <h2 className="text-[15px] font-medium text-text">Change Password</h2>
           </div>
           <form className="mt-4 space-y-4" onSubmit={passwordForm.handleSubmit(onPasswordSubmit)}>
             <Input
@@ -177,14 +178,14 @@ export default function SettingsPage() {
         <section className="rounded-xl border border-danger/20 bg-danger-light/30 p-5">
           <div className="flex items-center gap-3 border-b border-danger/10 pb-4">
             <LogOut className="h-4 w-4 text-danger" />
-            <h2 className="text-[15px] font-medium text-slate-950">Danger Zone</h2>
+            <h2 className="text-[15px] font-medium text-text">Danger Zone</h2>
           </div>
           
           <div className="mt-4 space-y-4">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="text-sm font-medium text-slate-800">Sign out of Plannr</p>
-                <p className="mt-0.5 text-xs text-slate-500">You will be redirected to the login page.</p>
+                <p className="text-sm font-medium text-text">Sign out of Plannr</p>
+                <p className="mt-0.5 text-xs text-text-secondary">You will be redirected to the login page.</p>
               </div>
               <Button type="button" variant="outline" icon={LogOut} onClick={logout}>
                 Logout
@@ -195,8 +196,8 @@ export default function SettingsPage() {
             
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="text-sm font-medium text-slate-800">Delete Account</p>
-                <p className="mt-0.5 text-xs text-slate-500">Permanently delete your account and all your tasks.</p>
+                <p className="text-sm font-medium text-text">Delete Account</p>
+                <p className="mt-0.5 text-xs text-text-secondary">Permanently delete your account and all your tasks.</p>
               </div>
               <Button type="button" variant="danger" onClick={() => setShowDeleteConfirm(true)}>
                 Delete Account

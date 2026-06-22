@@ -120,8 +120,8 @@ export default function TasksPage() {
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-5 px-4 py-6 sm:px-6 lg:px-8">
         <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="text-2xl font-medium text-slate-950">My Tasks</h1>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
+            <h1 className="text-2xl font-medium text-text">My Tasks</h1>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-text-secondary">
               All your tasks in one place. Filter, search, and manage your workload.
             </p>
           </div>
@@ -159,9 +159,9 @@ export default function TasksPage() {
               ))}
             </AnimatePresence>
           ) : (
-            <div className="rounded-xl border border-dashed border-primary/40 bg-white p-8 text-center">
-              <p className="text-lg font-medium text-slate-950">No tasks found</p>
-              <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-600">
+            <div className="rounded-xl border border-dashed border-primary/40 bg-surface p-8 text-center">
+              <p className="text-lg font-medium text-text">No tasks found</p>
+              <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-text-secondary">
                 Create your first task or adjust the filters to see more work items.
               </p>
               <Button type="button" className="mt-5" icon={Plus} onClick={openCreateModal}>

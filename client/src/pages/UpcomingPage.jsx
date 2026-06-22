@@ -111,9 +111,9 @@ export default function UpcomingPage() {
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-5 px-4 py-6 sm:px-6 lg:px-8">
         <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="text-2xl font-medium text-slate-950">Upcoming</h1>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
-              Tasks with deadlines, sorted by soonest. Stay ahead of what's coming next.
+            <h1 className="text-2xl font-medium text-text">Upcoming</h1>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-text-secondary">
+              Tasks with deadlines, sorted by soonest. Stay ahead of what&rsquo;s coming next.
             </p>
           </div>
           <Button type="button" icon={Plus} onClick={openCreateModal}>
@@ -121,14 +121,14 @@ export default function UpcomingPage() {
           </Button>
         </header>
 
-        <div className="rounded-xl border border-black/10 bg-white p-4 shadow-sm">
+        <div className="rounded-xl border border-border bg-surface p-4 shadow-card">
           <label className="relative block">
             <span className="sr-only">Search task</span>
             <CalendarDays className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral" />
             <input
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              className="min-h-11 w-full rounded-md border border-black/10 bg-white py-2 pl-9 pr-3 text-sm outline-none transition placeholder:text-neutral focus:border-primary focus:ring-2 focus:ring-primary-light"
+              className="min-h-11 w-full rounded-md border border-border bg-surface py-2 pl-9 pr-3 text-sm outline-none transition placeholder:text-neutral focus:border-primary focus:ring-2 focus:ring-primary-light"
               placeholder="Search upcoming tasks"
             />
           </label>
@@ -161,10 +161,10 @@ export default function UpcomingPage() {
               ))}
             </AnimatePresence>
           ) : (
-            <div className="rounded-xl border border-dashed border-primary/40 bg-white p-8 text-center">
+            <div className="rounded-xl border border-dashed border-primary/40 bg-surface p-8 text-center">
               <CalendarDays className="mx-auto h-10 w-10 text-primary/50" />
-              <p className="mt-3 text-lg font-medium text-slate-950">No upcoming tasks</p>
-              <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-600">
+              <p className="mt-3 text-lg font-medium text-text">No upcoming tasks</p>
+              <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-text-secondary">
                 Create a task with a deadline to see it here. Stay on top of your schedule.
               </p>
               <Button type="button" className="mt-5" icon={Plus} onClick={openCreateModal}>

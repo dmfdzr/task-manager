@@ -16,10 +16,10 @@ export default function Badge({ children, icon: Icon, tone = "neutral", type }) 
       ? statusClasses[tone]
       : type === "priority"
         ? priorityClasses[tone]
-        : "bg-slate-100 text-slate-700";
+        : "bg-hover text-text-secondary";
 
   return (
-    <span className={`inline-flex min-h-7 items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium ${toneClass}`}>
+    <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium ${toneClass}`}>
       {Icon ? <Icon className="h-3.5 w-3.5" aria-hidden="true" /> : null}
       {children}
     </span>

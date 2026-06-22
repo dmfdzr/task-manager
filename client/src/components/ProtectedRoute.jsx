@@ -7,8 +7,8 @@ export default function ProtectedRoute() {
 
   if (isBootstrapping) {
     return (
-      <main className="grid min-h-dvh place-items-center bg-[#f8f7fb]">
-        <div className="rounded-lg border border-black/10 bg-white px-5 py-4 text-sm text-slate-600 shadow-soft">
+      <main className="grid min-h-dvh place-items-center bg-bg">
+        <div className="rounded-lg border border-border bg-surface px-5 py-4 text-sm text-text-secondary shadow-card">
           Loading Plannr...
         </div>
       </main>

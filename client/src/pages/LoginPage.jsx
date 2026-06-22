@@ -50,7 +50,7 @@ export default function LoginPage() {
           {isSubmitting ? "Logging in..." : "Login"}
         </Button>
       </form>
-      <p className="mt-5 text-center text-sm text-slate-600">
+      <p className="mt-5 text-center text-sm text-text-secondary">
         New to Plannr?{" "}
         <Link className="font-medium text-primary-dark hover:text-primary" to="/register">
           Create an account
